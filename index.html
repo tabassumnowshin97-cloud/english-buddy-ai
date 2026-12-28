@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>English Buddy – IELTS Edition</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--pink:#ff75a8;--purple:#8872e8;--mint:#c9f4df;--yellow:#ffe79a;--ink:#303047;--paper:#fffafd}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff0f5,#f0efff 55%,#effff7);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+header{padding:22px 17px 16px;text-align:center;background:#ffffffc9;border-bottom:1px solid #f3ddeb;position:sticky;top:0;z-index:3;backdrop-filter:blur(8px)}
+.logo{font-size:28px;font-weight:900;color:#765bd4}.tag{font-size:13px;color:#777}
+main{max-width:760px;margin:auto;padding:15px}.hero,.panel,.tile{background:#fff;border:1px solid #f2e4f0;border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #594b7910}
+.hero{background:linear-gradient(120deg,#fff,#fff0f6)}h1{font-size:22px;margin:0 0 7px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 7px}.muted{color:#777;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.stat{background:#f8f4ff;border-radius:13px;padding:10px;text-align:center}.stat b{display:block;font-size:19px;color:#765bd4}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{margin:0;padding:14px;cursor:pointer;min-height:110px;text-align:left;color:var(--ink)}.tile strong{display:block;margin:5px 0}.emoji{font-size:26px}
+button{border:0;border-radius:13px;padding:11px 15px;background:var(--purple);color:white;font-weight:700;font-size:14px;cursor:pointer;margin:4px 3px 4px 0}button.secondary{background:#f5eaf4;color:#59476b}button.pink{background:var(--pink)}button.green{background:#35a879}button:disabled{opacity:.45}
+input,textarea,select{width:100%;border:1px solid #e5d9e8;border-radius:12px;padding:12px;font:inherit;background:#fff;margin:6px 0;color:var(--ink)}textarea{min-height:135px;resize:vertical}
+.answer{display:block;width:100%;text-align:left;background:#f7f4ff;color:#3c3651;margin:7px 0}.answer.correct{background:#dff8e9}.answer.wrong{background:#ffe3eb}
+.progress{height:10px;background:#eee8f3;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#ff80ae,#8872e8);width:0}
+.hide{display:none}.feedback{background:#f5f1ff;padding:12px;border-radius:12px;margin:10px 0;white-space:pre-wrap}.nav{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.nav button{font-size:12px;padding:8px 10px}.pill{display:inline-block;background:#fff0c7;border-radius:30px;padding:4px 9px;font-size:12px}
+footer{text-align:center;padding:20px;color:#888;font-size:12px}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.logo{font-size:24px}.hero,.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🐻 English Buddy</div><div class="tag">Speak • Write • Listen • Read | IELTS Edition</div></header>
+<main>
+<section id="home">
+ <div class="hero">
+  <h1>স্বাগতম! আজ একটু একটু করে ইংরেজি শিখি 🌸</h1>
+  <div class="muted">Basic English থেকে IELTS প্রস্তুতি—ধাপে ধাপে শেখার সঙ্গী।</div>
+  <div class="stats"><div class="stat"><b id="xp">0</b><small>XP</small></div><div class="stat"><b id="days">1</b><small>Learning day</small></div><div class="stat"><b id="done">0</b><small>Practice</small></div></div>
+  <p class="muted">আজকের লক্ষ্য: ১টি Speaking, ১টি Writing এবং ৫টি নতুন শব্দ।</p>
+ </div>
+ <h2>📚 শেখার বিভাগ</h2>
+ <div class="grid">
+  <button class="tile" onclick="openModule('lesson')"><span class="emoji">🌱</span><strong>Basic English Class</strong><span class="muted">বাক্য, Grammar, দৈনন্দিন কথা</span></button>
+  <button class="tile" onclick="openModule('speaking')"><span class="emoji">🎤</span><strong>Speaking Lab</strong><span class="muted">কথা বলা ও IELTS Part 1–3</span></button>
+  <button class="tile" onclick="openModule('writing')"><span class="emoji">✍️</span><strong>Writing Studio</strong><span class="muted">Sentence, Paragraph, Essay, Task 1–2</span></button>
+  <button class="tile" onclick="openModule('vocab')"><span class="emoji">📖</span><strong>Vocabulary</strong><span class="muted">শব্দ, অর্থ, উচ্চারণ, উদাহরণ</span></button>
+  <button class="tile" onclick="openModule('legalvocab')"><span class="emoji">⚖️</span><strong>Legal Vocabulary</strong><span class="muted">আইন-সম্পর্কিত ইংরেজি শব্দ, বাংলা অর্থ ও উদাহরণ</span></button>
+  <button class="tile" onclick="openModule('listening')"><span class="emoji">🎧</span><strong>Listening Practice</strong><span class="muted">শুনে বোঝা ও কুইজ</span></button>
+  <button class="tile" onclick="openModule('reading')"><span class="emoji">📚</span><strong>Reading Practice</strong><span class="muted">প্যাসেজ ও comprehension</span></button>
+  <button class="tile" onclick="openModule('test')"><span class="emoji">🏆</span><strong>Mini Mock Test</strong><span class="muted">শুরুর পর্যায়ের পরীক্ষা</span></button>
+  <button class="tile" onclick="openModule('plan')"><span class="emoji">🗓️</span><strong>আমার Study Plan</strong><span class="muted">কীভাবে এগোবে</span></button>
+ </div>
+</section>
+
+<section id="lesson" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>🌿 Bridge Class: নিজের মতামত প্রকাশ</h2>
+ <span class="pill">A2 → B1 Practice</span>
+ <p><b>Although I sometimes make mistakes, I try to speak English every day.</b></p>
+ <p>যদিও আমি মাঝে মাঝে ভুল করি, তবুও প্রতিদিন ইংরেজিতে কথা বলার চেষ্টা করি।</p>
+ <p><b>I find it difficult to express my ideas clearly.</b></p>
+ <p>আমার নিজের ধারণাগুলো স্পষ্টভাবে প্রকাশ করতে কঠিন লাগে।</p>
+ <p><b>If I practise regularly, I will become more confident.</b></p>
+ <p>আমি নিয়মিত অনুশীলন করলে আরও আত্মবিশ্বাসী হয়ে উঠব।</p>
+ <button onclick="speak('Although I sometimes make mistakes, I try to speak English every day.')">🔊 বাক্য শুনি</button>
+ <h3>Practice: সঠিক উত্তর বেছে নাও</h3><div id="lessonQuiz"></div><div id="lessonFeedback" class="feedback hide"></div>
+</section>
+
+<section id="speaking" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>🎤 Speaking Lab – Detailed Correction</h2>
+ <span class="pill">IELTS Speaking Part 1</span>
+ <h3 id="sQuestion">Do you work or are you a student?</h3>
+ <p class="muted">প্রশ্নটি শুনে ইংরেজিতে ২–৪টি পূর্ণ বাক্যে উত্তর দাও। নিজের মতামত, কারণ এবং ছোট উদাহরণ যোগ করার চেষ্টা করো।</p>
+ <button onclick="speak(document.getElementById('sQuestion').innerText)">🔊 প্রশ্ন শুনি</button>
+ <button class="pink" id="micBtn" onclick="startRecognition()">🎙️ মাইক্রোফোনে বলো</button>
+ <p class="muted" id="micStatus">মাইক্রোফোনের জন্য Chrome, Microphone permission এবং সাধারণত HTTPS ওয়েবসাইট প্রয়োজন।</p>
+ <label for="spokenText"><b>তোমার বলা উত্তর (এখানে নিজেও লিখতে পারো)</b></label>
+ <textarea id="spokenText" placeholder="উদাহরণ: I am a student. I study law. I want to improve my English because it will help me in my future career."></textarea>
+ <button class="green" onclick="analyzeSpeaking()">🔎 অফলাইন correction</button>
+ <button class="pink" id="aiSpeakBtn" onclick="getAIFeedback('speaking')">✨ AI Teacher দিয়ে পূর্ণাঙ্গ correction</button>
+ <p class="muted" id="aiSpeakStatus">AI Teacher চালাতে অনলাইন সার্ভার সংযোগ প্রয়োজন। সার্ভার চালু হলে এখানে feedback দেখাবে।</p>
+ <button class="secondary" onclick="document.getElementById('spokenText').value='';document.getElementById('sFeedback').classList.add('hide')">মুছে ফেলো</button>
+ <div id="sFeedback" class="feedback hide"></div>
+ <p class="muted">এই সংস্করণে কয়েকটি পরিচিত grammar ও sentence-structure ভুল শনাক্ত করা হয়। এটি সব ভুল ধরতে পারে না এবং IELTS examiner-এর Band Score নয়।</p>
+ <button class="secondary" onclick="nextQuestion()">পরের প্রশ্ন →</button>
+ <h3>উত্তর সাজানোর কৌশল</h3><p><b>Answer + Reason + Example</b></p>
+ <p class="muted">যেমন: I am a law student. I enjoy studying law because it helps me understand people's rights. For example, I recently learned about contract law.</p>
+</section>
+
+<section id="writing" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>✍️ Writing Studio</h2>
+ <label>আজকের অনুশীলন</label>
+ <select id="writingType"><option>Write 5 sentences about yourself</option><option>Write a paragraph about your hometown</option><option>IELTS Task 2: The importance of education</option><option>IELTS Task 2: Technology in daily life</option></select>
+ <p class="muted">নিজে লিখবে। তারপর নিচের বোতামে চাপ দিলে প্রাথমিক Grammar ও শব্দসংক্রান্ত কিছু পরামর্শ পাবে।</p>
+ <textarea id="writingText" placeholder="Write your answer in English here..."></textarea>
+ <button class="green" onclick="checkWriting()">অফলাইন check</button>
+ <button class="pink" id="aiWriteBtn" onclick="getAIFeedback('writing')">✨ AI Teacher দিয়ে Writing check</button>
+ <p class="muted" id="aiWriteStatus">AI Teacher চালাতে অনলাইন সার্ভার সংযোগ প্রয়োজন।</p>
+ <button class="secondary" onclick="clearWriting()">Clear</button>
+ <div id="wFeedback" class="feedback hide"></div>
+ <p class="muted">নোট: এই অফলাইন সংস্করণের পরীক্ষা প্রাথমিক নিয়মভিত্তিক। এটি IELTS examiner-এর Band Score বা পূর্ণাঙ্গ AI correction দেয় না।</p>
+</section>
+
+<section id="vocab" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>📖 Vocabulary of the Day</h2>
+ <div id="wordCard" class="feedback"></div><button onclick="nextWord()">আরও শব্দ</button><button class="secondary" onclick="speak(currentWord().word)">🔊 শুনি</button>
+</section>
+
+<section id="legalvocab" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>⚖️ Legal Vocabulary – আইন বিষয়ক শব্দভান্ডার</h2>
+ <p class="muted">আইন পড়াশোনা, ক্লাস, viva ও legal English বোঝার জন্য প্রয়োজনীয় শব্দ শিখো। প্রতিটি শব্দের বাংলা অর্থ, সহজ ব্যাখ্যা ও উদাহরণ দেওয়া আছে।</p>
+ <p><b>Basic → Intermediate → Advanced</b> পর্যায়ে শব্দ শিখবে। প্রতিটি শব্দের অর্থ, ব্যবহার, উদাহরণ ও নিজে বাক্য লেখার অনুশীলন থাকবে।</p>
+ <label for="legalLevel"><b>লেভেল নির্বাচন</b></label>
+ <select id="legalLevel" onchange="showLegalWord(0)"><option value="all">সব লেভেল</option><option value="Basic">Basic – প্রাথমিক</option><option value="Intermediate">Intermediate – মধ্যম</option><option value="Advanced">Advanced – উচ্চতর</option></select>
+ <label for="legalCategory"><b>আইনের বিষয় নির্বাচন</b></label>
+ <select id="legalCategory" onchange="showLegalWord(0)"><option value="all">সব বিষয়</option><option value="court">আদালত ও বিচার</option><option value="contract">চুক্তি আইন</option><option value="constitution">সাংবিধানিক আইন</option><option value="crime">ফৌজদারি আইন</option><option value="property">সম্পত্তি ও দেওয়ানি আইন</option><option value="procedure">দেওয়ানি ও ফৌজদারি কার্যবিধি</option><option value="evidence">সাক্ষ্য আইন</option><option value="family">পারিবারিক আইন</option><option value="international">আন্তর্জাতিক আইন</option><option value="jurisprudence">আইনশাস্ত্র ও নীতিতত্ত্ব</option><option value="limitation">তামাদি আইন</option><option value="registration">নিবন্ধন আইন</option><option value="labour">শ্রম আইন</option><option value="company">কোম্পানি আইন</option><option value="administrative">প্রশাসনিক আইন</option><option value="tax">কর আইন</option><option value="environment">পরিবেশ আইন</option><option value="intellectual">মেধাস্বত্ব আইন</option><option value="specific">সুনির্দিষ্ট প্রতিকার আইন</option><option value="transfer">সম্পত্তি হস্তান্তর আইন</option><option value="cpc">দেওয়ানি কার্যবিধি</option><option value="crpc">ফৌজদারি কার্যবিধি</option></select>
+ <label for="legalSearch"><b>শব্দ খুঁজে নাও</b></label><input id="legalSearch" placeholder="যেমন: jurisdiction, জামিন, চুক্তি" oninput="showLegalWord(0)">
+ <div class="feedback" id="legalWordCard"></div>
+ <button onclick="nextLegalWord()">পরের শব্দ →</button><button class="secondary" onclick="speak(currentLegalWord().word)">🔊 উচ্চারণ শুনি</button>
+ <p class="muted" id="legalWordCount"></p>
+ <hr><h3>✍️ নিজে বাক্য তৈরি করো</h3><p class="muted">বর্তমান শব্দটি ব্যবহার করে ইংরেজিতে একটি বাক্য লেখো।</p>
+ <textarea id="legalSentence" rows="3" placeholder="Write your own legal sentence..."></textarea>
+ <button onclick="checkLegalSentence()">আমার বাক্য যাচাই করো</button><div id="legalSentenceFeedback" class="feedback hide"></div>
+</section>
+
+<section id="listening" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>🎧 Listening Practice</h2>
+ <p>শুনে বোঝার জন্য বাক্যটি চালাও। তারপর সঠিক উত্তর দাও।</p>
+ <button onclick="speak('I usually read books in the evening because it helps me relax.')">🔊 Play audio</button>
+ <p>বাক্যটিতে বক্তা কখন বই পড়েন?</p>
+ <button class="answer" onclick="listenAnswer(false)">In the morning</button><button class="answer" onclick="listenAnswer(true)">In the evening</button><button class="answer" onclick="listenAnswer(false)">At midnight</button>
+ <div id="lFeedback" class="feedback hide"></div>
+</section>
+
+<section id="reading" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>📚 Reading Practice</h2>
+ <div class="feedback">Learning a language takes time and regular practice. Students can improve by reading short texts, listening carefully, and speaking every day. Making mistakes is a natural part of learning.</div>
+ <p>According to the passage, how can students improve?</p>
+ <button class="answer" onclick="readAnswer(false)">By avoiding practice</button><button class="answer" onclick="readAnswer(true)">By reading, listening and speaking regularly</button><button class="answer" onclick="readAnswer(false)">By memorising only grammar rules</button>
+ <div id="rFeedback" class="feedback hide"></div>
+</section>
+
+<section id="test" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>🏆 Beginner Mini Test</h2>
+ <p>Choose the correct sentence.</p><button class="answer" onclick="testAnswer(false)">She go to school.</button><button class="answer" onclick="testAnswer(true)">She goes to school.</button><button class="answer" onclick="testAnswer(false)">She going school.</button><div id="tFeedback" class="feedback hide"></div>
+</section>
+
+<section id="plan" class="panel hide">
+ <button class="secondary" onclick="goHome()">← Home</button><h2>🗓️ তোমার শেখার পরিকল্পনা</h2>
+ <ol><li>প্রতিদিন ১৫ মিনিট Vocabulary ও Grammar।</li><li>প্রতিদিন ১০ মিনিট Speaking—নিজের কণ্ঠ রেকর্ড/শুনে অনুশীলন।</li><li>প্রতিদিন ১০ মিনিট Writing—৫টি বাক্য দিয়ে শুরু।</li><li>সপ্তাহে ৩ দিন Listening ও Reading।</li><li>ভিত্তি মজবুত হলে IELTS-এর পূর্ণাঙ্গ Task ও Mock Test।</li></ol>
+ <p class="muted">IELTS Band 7.5–8 একটি উচ্চ লক্ষ্য। নিয়মিত অনুশীলন, দক্ষতার মূল্যায়ন এবং সময় লাগবে। এই অ্যাপের এই সংস্করণটি শেখার ভিত্তি তৈরি করছে।</p>
+</section>
+</main>
+<footer>English Buddy – IELTS Edition · Beginner to Advanced 🌷</footer>
+<script>
+const sections=['home','lesson','speaking','writing','vocab','legalvocab','listening','reading','test','plan'];
+let xp=Number(localStorage.getItem('eb_xp')||0), done=Number(localStorage.getItem('eb_done')||0), qIndex=0, wordIndex=0;
+const questions=['Do you work or are you a student?','What do you like to do in your free time?','Do you enjoy reading books?','What is your hometown like?'];
+const words=[
+{word:'Improve',meaning:'উন্নতি করা',example:'I want to improve my English.'},
+{word:'Confident',meaning:'আত্মবিশ্বাসী',example:'I want to become a confident speaker.'},
+{word:'Opportunity',meaning:'সুযোগ',example:'Learning English can create opportunities.'},
+{word:'Environment',meaning:'পরিবেশ',example:'We should protect the environment.'},
+{word:'Achieve',meaning:'অর্জন করা',example:'I will work hard to achieve my goal.'},
+{word:'Convenient',meaning:'সুবিধাজনক',example:'Online learning is convenient.'}
+];
+function updateStats(){document.getElementById('xp').textContent=xp;document.getElementById('done').textContent=done;localStorage.setItem('eb_xp',xp);localStorage.setItem('eb_done',done)}
+function goHome(){sections.forEach(s=>document.getElementById(s).classList.add('hide'));document.getElementById('home').classList.remove('hide')}
+function openModule(id){sections.forEach(s=>document.getElementById(s).classList.add('hide'));document.getElementById(id).classList.remove('hide');if(id==='vocab')showWord();if(id==='legalvocab')showLegalWord(0)}
+function reward(n=5){xp+=n;done++;updateStats()}
+function speak(text){if(!('speechSynthesis'in window)){alert('এই ব্রাউজারে Text-to-Speech নেই।');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
+const quiz=[{q:'“আমি একজন শিক্ষার্থী” এর সঠিক ইংরেজি কোনটি?',a:['I student.','I am a student.','I is student.'],c:1},{q:'শূন্যস্থান পূরণ করো: She ___ a book.',a:['read','reads','reading'],c:1},{q:'“আমি ইংরেজি শিখতে চাই” কোনটি?',a:['I want learn English.','I wants to learn English.','I want to learn English.'],c:2}];
+document.getElementById('lessonQuiz').innerHTML=quiz.map((q,i)=>`<p><b>${i+1}. ${q.q}</b></p>`+q.a.map((a,j)=>`<button class="answer" onclick="quizAnswer(${i},${j},this)">${a}</button>`).join('')).join('');
+function quizAnswer(i,j,el){let f=document.getElementById('lessonFeedback');f.classList.remove('hide');if(j===quiz[i].c){f.textContent='সঠিক উত্তর! খুব ভালো। +৫ XP';reward(5);el.classList.add('correct')}else{f.textContent='আবার চেষ্টা করো। সঠিক উত্তর: '+quiz[i].a[quiz[i].c];el.classList.add('wrong')}}
+function startRecognition(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById('micStatus').textContent='এই ব্রাউজারে Speech Recognition পাওয়া যাচ্ছে না। Android Chrome-এ HTTPS ওয়েব ঠিকানা থেকে খোলো এবং Microphone permission Allow করো।';return}try{let r=new SR();r.lang='en-US';r.interimResults=true;r.onstart=()=>document.getElementById('micStatus').textContent='শুনছি... ইংরেজিতে বলো।';r.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;document.getElementById('spokenText').value=t};r.onerror=e=>document.getElementById('micStatus').textContent='Microphone error: '+e.error+'. Chrome permission Allow করো এবং HTTPS ওয়েব ঠিকানা ব্যবহার করো।';r.onend=()=>document.getElementById('micStatus').textContent='অনুশীলন শেষ। চাইলে আবার বলো।';r.start()}catch(e){document.getElementById('micStatus').textContent='মাইক্রোফোন চালু করা গেল না। Chrome permission পরীক্ষা করো।'}}
+function analyzeSpeaking(){
+ const raw=document.getElementById('spokenText').value.trim();
+ const box=document.getElementById('sFeedback');
+ box.classList.remove('hide');
+ if(!raw){box.textContent='আগে মাইক্রোফোনে বলো অথবা ২–৪টি ইংরেজি বাক্য লিখে দাও।';return;}
+ let corrected=raw.replace(/\s+/g,' ').trim();
+ const findings=[];
+ const rules=[
+  {re:/\bi am agree\b/ig,to:'I agree',why:'“Agree” নিজেই একটি verb। এর আগে “am” বসে না। তাই “I am agree” নয়, “I agree” হবে।'},
+  {re:/\bhe go\b/ig,to:'he goes',why:'Present Simple tense-এ he/she/it-এর সঙ্গে সাধারণত verb-এর শেষে -s বা -es যোগ হয়।'},
+  {re:/\bshe go\b/ig,to:'she goes',why:'Present Simple tense-এ he/she/it-এর সঙ্গে সাধারণত verb-এর শেষে -s বা -es যোগ হয়।'},
+  {re:/\bhe don't\b/ig,to:"he doesn't",why:'He/She/It-এর negative Present Simple form হলো doesn’t + verb-এর base form।'},
+  {re:/\bshe don't\b/ig,to:"she doesn't",why:'He/She/It-এর negative Present Simple form হলো doesn’t + verb-এর base form।'},
+  {re:/\bi didn't went\b/ig,to:"I didn't go",why:'“Didn’t” অতীত বোঝায়, তাই এর পরে verb-এর base form (go) বসে; past form (went) নয়।'},
+  {re:/\bi didn't knew\b/ig,to:"I didn't know",why:'“Didn’t” এর পরে verb-এর base form বসে। তাই “knew” নয়, “know” হবে।'},
+  {re:/\bmore better\b/ig,to:'better',why:'“Better” শব্দটিই “good”-এর comparative form। তাই “more better” double comparative।'},
+  {re:/\bpeople is\b/ig,to:'people are',why:'“People” plural noun, তাই এর সঙ্গে “are” বসে।'},
+  {re:/\bhe have\b/ig,to:'he has',why:'Present Simple-এ he/she/it-এর সঙ্গে “has” ব্যবহার হয়।'},
+  {re:/\bshe have\b/ig,to:'she has',why:'Present Simple-এ he/she/it-এর সঙ্গে “has” ব্যবহার হয়।'},
+  {re:/\bi has\b/ig,to:'I have',why:'“I” এর সঙ্গে “have” ব্যবহার হয়, “has” নয়।'},
+  {re:/\bdiscuss about\b/ig,to:'discuss',why:'“Discuss” verb-এর মধ্যেই “কোনো বিষয় নিয়ে আলোচনা” অর্থ আছে; এর পরে সরাসরি বিষয় বসে, “about” নয়।'},
+  {re:/\bmarried with\b/ig,to:'married to',why:'কারও বৈবাহিক সম্পর্ক বোঝাতে standard expression হলো “married to someone”।'},
+  {re:/\bdepend of\b/ig,to:'depend on',why:'সঠিক collocation হলো “depend on”, “depend of” নয়।'}
+ ];
+ rules.forEach(rule=>{
+   if(rule.re.test(corrected)){
+     const before=corrected;
+     corrected=corrected.replace(rule.re,rule.to);
+     findings.push({wrong:before,correct:corrected,why:rule.why});
+   }
+ });
+ // sentence-initial I capitalization and basic punctuation
+ corrected=corrected.replace(/\bi\b/g,'I').replace(/(^|[.!?]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+ corrected=corrected.replace(/\s+([,.!?])/g,'$1').replace(/([.!?])([A-Za-z])/g,'$1 $2').trim();
+ if(!/[.!?]$/.test(corrected)) corrected+='.';
+ const original=raw;
+ let htmlOut='<h3>১. তোমার বলা উত্তর</h3><p>'+escapeHTML(original)+'</p>';
+ htmlOut+='<h3>২. সম্পূর্ণ সংশোধিত উত্তর</h3><div class="feedback" style="background:#eaf9f0">'+escapeHTML(corrected)+'</div>';
+ htmlOut+='<h3>৩. ভুল ও কারণ</h3>';
+ if(findings.length){
+   findings.forEach((f,i)=>{
+     htmlOut+='<div class="feedback"><b>সমস্যা '+(i+1)+'</b><p><span style="color:#b34a69">চেনা ভুল:</span> '+escapeHTML(f.wrong)+'</p><p><span style="color:#16835c">সংশোধিত রূপ:</span> '+escapeHTML(f.correct)+'</p><p><b>কেন:</b> '+escapeHTML(f.why)+'</p></div>';
+   });
+ } else {
+   htmlOut+='<p>এই উত্তরে আমাদের সীমিত নিয়মের মধ্যে পরিচিত grammar ভুল পাওয়া যায়নি। তবে আরও natural expression, article, preposition, tense ও word choice যাচাইয়ের জন্য উন্নত AI correction প্রয়োজন।</p>';
+ }
+ const count=original.split(/\s+/).length;
+ htmlOut+='<h3>৪. Speaking উন্নতির পরামর্শ</h3><p>শব্দসংখ্যা: '+count+'. ২–৪টি বাক্যে উত্তর দিতে পেরেছ কি না দেখো। উত্তরকে আরও ভালো করতে একটি কারণ এবং একটি নির্দিষ্ট উদাহরণ যোগ করো।</p>';
+ htmlOut+='<p class="muted">সতর্কতা: এটি অফলাইন prototype-এর সীমিত correction engine। এটি তোমার উচ্চারণ, সব grammar, vocabulary, fluency বা IELTS band নির্ভুলভাবে বিচার করে না।</p>';
+ box.innerHTML=htmlOut;
+ reward(3);
+}
+
+async function getAIFeedback(kind){
+ const isSpeaking = kind === 'speaking';
+ const answer = (document.getElementById(isSpeaking ? 'spokenText' : 'writingText').value || '').trim();
+ const status = document.getElementById(isSpeaking ? 'aiSpeakStatus' : 'aiWriteStatus');
+ const btn = document.getElementById(isSpeaking ? 'aiSpeakBtn' : 'aiWriteBtn');
+ const box = document.getElementById(isSpeaking ? 'sFeedback' : 'wFeedback');
+ if(!answer){status.textContent='আগে ইংরেজিতে উত্তর লেখো অথবা মাইক্রোফোনে বলো।';return;}
+ btn.disabled=true; status.textContent='AI Teacher তোমার উত্তর বিশ্লেষণ করছে…';
+ try{
+   const response = await fetch('/api/feedback',{
+     method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({
+       task:kind,
+       question:isSpeaking ? document.getElementById('sQuestion').innerText : document.getElementById('writingType').value,
+       answer
+     })
+   });
+   const data = await response.json().catch(()=>({}));
+   if(!response.ok) throw new Error(data.error || 'সার্ভার থেকে উত্তর পাওয়া যায়নি।');
+   box.classList.remove('hide');
+   box.textContent = data.feedback || 'AI feedback পাওয়া যায়নি। আবার চেষ্টা করো।';
+   status.textContent='AI feedback পাওয়া গেছে। ভুলগুলো বুঝে আবার নিজে উত্তর দেওয়ার চেষ্টা করো।';
+   reward(5);
+ }catch(err){
+   status.textContent='AI সংযোগ হয়নি: '+err.message+' । ইন্টারনেট ও সার্ভার ঠিক আছে কি না দেখো।';
+ }finally{btn.disabled=false;}
+}
+
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function nextQuestion(){qIndex=(qIndex+1)%questions.length;document.getElementById('sQuestion').textContent=questions[qIndex];document.getElementById('spokenText').value='';document.getElementById('sFeedback').classList.add('hide')}
+function checkWriting(){
+ let t=document.getElementById('writingText').value.trim(),f=document.getElementById('wFeedback');
+ f.classList.remove('hide'); if(!t){f.textContent='প্রথমে কয়েকটি ইংরেজি বাক্য লেখো।';return}
+ let corrected=t, fixes=[];
+ const rules=[
+  [/\bi am agree\b/ig,'I agree','“I am agree” → “I agree”'],
+  [/\bhe go\b/ig,'he goes','“he go” → “he goes”'],
+  [/\bshe go\b/ig,'she goes','“she go” → “she goes”'],
+  [/\bi didn't went\b/ig,"I didn't go",'“didn\'t went” → “didn\'t go”'],
+  [/\bmore better\b/ig,'better','“more better” → “better”'],
+  [/\bpeople is\b/ig,'people are','“people is” → “people are”'],
+  [/\bhe have\b/ig,'he has','“he have” → “he has”'],
+  [/\bshe have\b/ig,'she has','“she have” → “she has”']
+ ];
+ rules.forEach(([p,r,n])=>{if(p.test(corrected)){corrected=corrected.replace(p,r);fixes.push(n)}});
+ corrected=corrected.replace(/\bi\b/g,'I').replace(/\s{2,}/g,' ').trim();
+ corrected=corrected.charAt(0).toUpperCase()+corrected.slice(1);
+ if(!/[.!?]$/.test(corrected))corrected+='.';
+ let words=t.split(/\s+/).length,sentences=t.split(/[.!?]+/).filter(x=>x.trim()).length;
+ let output='Word count: '+words+'\nSentence count: '+sentences+'\n\nসম্পূর্ণ সংশোধিত লেখা:\n'+corrected+'\n\n';
+ output+='যে পরিবর্তনগুলো হয়েছে:\n• '+(fixes.length?fixes.join('\n• '):'সীমিত নিয়মে সাধারণ ভুল শনাক্ত হয়নি।');
+ if(words<25)output+='\n• আরও ২–৩টি বিস্তারিত বাক্য যোগ করো।';
+ output+='\n\nনোট: এটি সীমিত অফলাইন correction; উন্নত grammar, vocabulary, coherence ও IELTS band assessment-এর জন্য অনলাইন AI service দরকার।';
+ f.textContent=output;reward(3)
+}
+function clearWriting(){document.getElementById('writingText').value='';document.getElementById('wFeedback').classList.add('hide')}
+function currentWord(){return words[wordIndex%words.length]}function showWord(){let w=currentWord();document.getElementById('wordCard').innerHTML='<h2>'+w.word+'</h2><p>'+w.meaning+'</p><p><b>Example:</b> '+w.example+'</p>'}function nextWord(){wordIndex++;showWord();reward(1)}
+const legalWords=[
+ {
+  "word": "Plaintiff",
+  "meaning": "বাদী — যিনি দেওয়ানি মামলা করেন",
+  "example": "The plaintiff filed a suit before the court.",
+  "category": "court",
+  "level": "Basic"
+ },
+ {
+  "word": "Defendant",
+  "meaning": "বিবাদী — দেওয়ানি মামলায় যার বিরুদ্ধে দাবি আনা হয়",
+  "example": "The defendant denied the claim.",
+  "category": "court",
+  "level": "Basic"
+ },
+ {
+  "word": "Judge",
+  "meaning": "বিচারক — যিনি আদালতে বিচার পরিচালনা করেন",
+  "example": "The judge heard both parties.",
+  "category": "court",
+  "level": "Basic"
+ },
+ {
+  "word": "Court",
+  "meaning": "আদালত",
+  "example": "The court delivered its decision.",
+  "category": "court",
+  "level": "Basic"
+ },
+ {
+  "word": "Lawyer",
+  "meaning": "আইনজীবী",
+  "example": "The lawyer advised her client.",
+  "category": "court",
+  "level": "Basic"
+ },
+ {
+  "word": "Witness",
+  "meaning": "সাক্ষী",
+  "example": "The witness gave evidence in court.",
+  "category": "court",
+  "level": "Basic"
+ },
+ {
+  "word": "Evidence",
+  "meaning": "সাক্ষ্য বা প্রমাণ",
+  "example": "The evidence supports the claim.",
+  "category": "evidence",
+  "level": "Basic"
+ },
+ {
+  "word": "Bail",
+  "meaning": "জামিন",
+  "example": "The accused applied for bail.",
+  "category": "crime",
+  "level": "Basic"
+ },
+ {
+  "word": "Accused",
+  "meaning": "অভিযুক্ত ব্যক্তি",
+  "example": "The accused denied the charge.",
+  "category": "crime",
+  "level": "Basic"
+ },
+ {
+  "word": "Offence",
+  "meaning": "অপরাধ",
+  "example": "The act may constitute an offence.",
+  "category": "crime",
+  "level": "Basic"
+ },
+ {
+  "word": "Contract",
+  "meaning": "চুক্তি",
+  "example": "The parties entered into a contract.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Agreement",
+  "meaning": "সমঝোতা বা চুক্তি",
+  "example": "Their agreement was made in writing.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Offer",
+  "meaning": "প্রস্তাব",
+  "example": "The offer must be communicated clearly.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Acceptance",
+  "meaning": "প্রস্তাব গ্রহণ",
+  "example": "Acceptance must be absolute and unqualified.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Consent",
+  "meaning": "সম্মতি",
+  "example": "The parties gave their consent.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Property",
+  "meaning": "সম্পত্তি",
+  "example": "The law protects property rights.",
+  "category": "property",
+  "level": "Basic"
+ },
+ {
+  "word": "Ownership",
+  "meaning": "মালিকানা",
+  "example": "She proved her ownership of the land.",
+  "category": "property",
+  "level": "Basic"
+ },
+ {
+  "word": "Lease",
+  "meaning": "ইজারা বা লিজ",
+  "example": "They signed a lease for the premises.",
+  "category": "property",
+  "level": "Basic"
+ },
+ {
+  "word": "Constitution",
+  "meaning": "সংবিধান",
+  "example": "The Constitution is the supreme law of the state.",
+  "category": "constitution",
+  "level": "Basic"
+ },
+ {
+  "word": "Fundamental Rights",
+  "meaning": "মৌলিক অধিকার",
+  "example": "Fundamental rights are protected by the Constitution.",
+  "category": "constitution",
+  "level": "Basic"
+ },
+ {
+  "word": "Jurisdiction",
+  "meaning": "এখতিয়ার — আদালতের আইনগত ক্ষমতার সীমা",
+  "example": "The court has jurisdiction to hear the matter.",
+  "category": "court",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Appeal",
+  "meaning": "আপিল",
+  "example": "The party filed an appeal against the judgment.",
+  "category": "court",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Judgment",
+  "meaning": "রায় — আদালতের সিদ্ধান্ত",
+  "example": "The appellate court affirmed the judgment.",
+  "category": "court",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Decree",
+  "meaning": "ডিক্রি — দেওয়ানি আদালতের আনুষ্ঠানিক সিদ্ধান্ত",
+  "example": "The court passed a decree in favour of the claimant.",
+  "category": "procedure",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Injunction",
+  "meaning": "নিষেধাজ্ঞা — কোনো কাজ করা বা না করার আদালতের আদেশ",
+  "example": "The court issued an injunction to prevent the transfer.",
+  "category": "procedure",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Affidavit",
+  "meaning": "হলফনামা",
+  "example": "The applicant submitted an affidavit.",
+  "category": "procedure",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Limitation",
+  "meaning": "তামাদি বা মামলা দায়েরের আইনগত সময়সীমা",
+  "example": "The suit may be barred by limitation.",
+  "category": "procedure",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Breach of contract",
+  "meaning": "চুক্তিভঙ্গ",
+  "example": "Failure to perform may amount to a breach of contract.",
+  "category": "contract",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Consideration",
+  "meaning": "প্রতিদান — চুক্তির বিনিময়মূল্য বা প্রতিশ্রুতি",
+  "example": "Consideration is an essential element of a valid contract.",
+  "category": "contract",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Void agreement",
+  "meaning": "বাতিল চুক্তি",
+  "example": "A void agreement is not enforceable by law.",
+  "category": "contract",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Coercion",
+  "meaning": "জবরদস্তি",
+  "example": "Consent obtained by coercion is not free consent.",
+  "category": "contract",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Misrepresentation",
+  "meaning": "ভুল উপস্থাপন",
+  "example": "The contract may be voidable due to misrepresentation.",
+  "category": "contract",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Negligence",
+  "meaning": "অবহেলা",
+  "example": "The claimant alleged negligence by the defendant.",
+  "category": "crime",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Burden of proof",
+  "meaning": "প্রমাণের দায়ভার",
+  "example": "The burden of proof rests on the party asserting the fact.",
+  "category": "evidence",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Cross-examination",
+  "meaning": "জেরা",
+  "example": "The witness faced cross-examination by the defence.",
+  "category": "evidence",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Presumption",
+  "meaning": "অনুমান বা আইনগত পূর্বধারণা",
+  "example": "The law may raise a presumption in certain circumstances.",
+  "category": "evidence",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Legislation",
+  "meaning": "আইন প্রণয়ন বা প্রণীত আইন",
+  "example": "Parliament is responsible for legislation.",
+  "category": "constitution",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Amendment",
+  "meaning": "সংশোধনী",
+  "example": "The amendment altered a constitutional provision.",
+  "category": "constitution",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Inheritance",
+  "meaning": "উত্তরাধিকার",
+  "example": "The dispute concerns inheritance of the estate.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Maintenance",
+  "meaning": "ভরণপোষণ",
+  "example": "The court considered the claim for maintenance.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Treaty",
+  "meaning": "আন্তর্জাতিক চুক্তি",
+  "example": "The states signed a bilateral treaty.",
+  "category": "international",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Liability",
+  "meaning": "দায় বা আইনগত দায়বদ্ধতা",
+  "example": "The company accepted liability for the loss.",
+  "category": "contract",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Ultra vires",
+  "meaning": "ক্ষমতাবহির্ভূত — আইনগত ক্ষমতার বাইরে",
+  "example": "The authority acted ultra vires its statutory powers.",
+  "category": "jurisprudence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Res judicata",
+  "meaning": "পূর্বে চূড়ান্তভাবে নিষ্পত্তিকৃত বিষয় পুনরায় বিচারযোগ্য নয়",
+  "example": "The principle of res judicata prevents re-litigation of the same matter.",
+  "category": "procedure",
+  "level": "Advanced"
+ },
+ {
+  "word": "Ratio decidendi",
+  "meaning": "রায়ের বাধ্যতামূলক আইনি নীতি",
+  "example": "The ratio decidendi of the case binds lower courts.",
+  "category": "jurisprudence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Obiter dicta",
+  "meaning": "রায়ে প্রদত্ত আনুষঙ্গিক পর্যবেক্ষণ",
+  "example": "The judge’s obiter dicta were persuasive but not binding.",
+  "category": "jurisprudence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Mens rea",
+  "meaning": "অপরাধমূলক মানসিক উপাদান",
+  "example": "The prosecution must establish mens rea where the offence requires it.",
+  "category": "crime",
+  "level": "Advanced"
+ },
+ {
+  "word": "Actus reus",
+  "meaning": "অপরাধের বাহ্যিক কাজ বা আচরণ",
+  "example": "The prosecution must prove the actus reus of the offence.",
+  "category": "crime",
+  "level": "Advanced"
+ },
+ {
+  "word": "Estoppel",
+  "meaning": "প্রতিবন্ধকতার নীতি — পূর্বের বক্তব্যের বিপরীত দাবি সীমিত করা",
+  "example": "The doctrine of estoppel may prevent a party from denying the representation.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Sub judice",
+  "meaning": "বিচারাধীন",
+  "example": "The matter is currently sub judice before the High Court.",
+  "category": "court",
+  "level": "Advanced"
+ },
+ {
+  "word": "Prima facie",
+  "meaning": "প্রাথমিকভাবে বা আপাতদৃষ্টিতে",
+  "example": "There is a prima facie case against the respondent.",
+  "category": "court",
+  "level": "Advanced"
+ },
+ {
+  "word": "Habeas corpus",
+  "meaning": "বেআইনি আটক থেকে মুক্তির জন্য রিট",
+  "example": "The petitioner sought a writ of habeas corpus.",
+  "category": "constitution",
+  "level": "Advanced"
+ },
+ {
+  "word": "Mandamus",
+  "meaning": "কর্তব্য পালনে বাধ্য করার রিট",
+  "example": "The applicant requested a writ of mandamus.",
+  "category": "constitution",
+  "level": "Advanced"
+ },
+ {
+  "word": "Certiorari",
+  "meaning": "নিম্ন আদালত বা কর্তৃপক্ষের আদেশ পর্যালোচনা/বাতিলের রিট",
+  "example": "The court issued certiorari to quash the unlawful order.",
+  "category": "constitution",
+  "level": "Advanced"
+ },
+ {
+  "word": "Separation of powers",
+  "meaning": "ক্ষমতার পৃথকীকরণ",
+  "example": "The doctrine of separation of powers limits concentration of state power.",
+  "category": "constitution",
+  "level": "Advanced"
+ },
+ {
+  "word": "Natural justice",
+  "meaning": "প্রাকৃতিক ন্যায়বিচারের নীতি",
+  "example": "The authority must comply with the principles of natural justice.",
+  "category": "jurisprudence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Vicarious liability",
+  "meaning": "অন্যের কাজের জন্য আইনগত দায়",
+  "example": "An employer may incur vicarious liability in certain circumstances.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Specific performance",
+  "meaning": "চুক্তির নির্দিষ্ট বাস্তবায়নের আদালতের প্রতিকার",
+  "example": "The claimant sought specific performance of the agreement.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Damages",
+  "meaning": "ক্ষতিপূরণ",
+  "example": "The court awarded damages for the breach.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Admissibility",
+  "meaning": "সাক্ষ্য হিসেবে গ্রহণযোগ্যতা",
+  "example": "The judge considered the admissibility of the document.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Extradition",
+  "meaning": "প্রত্যর্পণ — এক রাষ্ট্র থেকে অন্য রাষ্ট্রে অভিযুক্ত/দণ্ডিত ব্যক্তিকে হস্তান্তর",
+  "example": "The treaty governs extradition between the two states.",
+  "category": "international",
+  "level": "Advanced"
+ },
+ {
+  "word": "Sovereign immunity",
+  "meaning": "সার্বভৌম দায়মুক্তি",
+  "example": "The state invoked sovereign immunity in the proceedings.",
+  "category": "international",
+  "level": "Advanced"
+ },
+ {
+  "word": "Jurisprudence",
+  "meaning": "আইনশাস্ত্র বা আইনের দর্শন",
+  "example": "Jurisprudence examines the nature and principles of law.",
+  "category": "jurisprudence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Easement",
+  "meaning": "অন্যের জমির ওপর সীমিত ব্যবহারাধিকার",
+  "example": "The owner claimed an easement over the neighbouring land.",
+  "category": "property",
+  "level": "Advanced"
+ },
+ {
+  "word": "Fiduciary duty",
+  "meaning": "বিশ্বাসভিত্তিক সম্পর্ক থেকে উদ্ভূত দায়িত্ব",
+  "example": "A trustee owes a fiduciary duty to the beneficiary.",
+  "category": "property",
+  "level": "Advanced"
+ },
+[
+ {
+  "word": "Preamble",
+  "meaning": "প্রস্তাবনা — সংবিধানের শুরুতে মূল আদর্শের ঘোষণা",
+  "example": "The preamble states the fundamental ideals of the Constitution.",
+  "category": "constitution",
+  "level": "Basic"
+ },
+ {
+  "word": "Sovereignty",
+  "meaning": "সার্বভৌমত্ব — রাষ্ট্রের সর্বোচ্চ ক্ষমতা",
+  "example": "The Constitution recognizes the sovereignty of the people.",
+  "category": "constitution",
+  "level": "Basic"
+ },
+ {
+  "word": "Fundamental rights",
+  "meaning": "মৌলিক অধিকার — সংবিধানস্বীকৃত মৌলিক অধিকারসমূহ",
+  "example": "Every citizen may seek protection of fundamental rights.",
+  "category": "constitution",
+  "level": "Basic"
+ },
+ {
+  "word": "Writ",
+  "meaning": "রিট — অধিকার রক্ষায় উচ্চ আদালতের বিশেষ আদেশ",
+  "example": "The petitioner filed a writ petition.",
+  "category": "constitution",
+  "level": "Basic"
+ },
+ {
+  "word": "Ordinance",
+  "meaning": "অধ্যাদেশ — নির্দিষ্ট পরিস্থিতিতে রাষ্ট্রপতির জারিকৃত আইন",
+  "example": "The President may promulgate an ordinance under the Constitution.",
+  "category": "constitution",
+  "level": "Basic"
+ },
+ {
+  "word": "Judicial review",
+  "meaning": "বিচার বিভাগীয় পর্যালোচনা — আইনের সাংবিধানিকতা পরীক্ষা",
+  "example": "The court exercised judicial review.",
+  "category": "constitution",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Separation of powers",
+  "meaning": "ক্ষমতার পৃথকীকরণ — রাষ্ট্রের অঙ্গগুলোর ক্ষমতা পৃথক রাখা",
+  "example": "Separation of powers supports constitutional government.",
+  "category": "constitution",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Constitutional amendment",
+  "meaning": "সাংবিধানিক সংশোধন",
+  "example": "A constitutional amendment must follow the prescribed procedure.",
+  "category": "constitution",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Rule of law",
+  "meaning": "আইনের শাসন",
+  "example": "The rule of law requires equality before the law.",
+  "category": "constitution",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Basic structure",
+  "meaning": "মৌলিক কাঠামো — সংবিধানের মৌলিক বৈশিষ্ট্য",
+  "example": "The basic structure doctrine limits certain amendments.",
+  "category": "constitution",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Offer",
+  "meaning": "প্রস্তাব — চুক্তি করার ইচ্ছা প্রকাশ",
+  "example": "An offer must be communicated to the offeree.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Acceptance",
+  "meaning": "স্বীকৃতি — প্রস্তাবে সম্মতি",
+  "example": "Acceptance must be absolute and unqualified.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Consideration",
+  "meaning": "প্রতিদান — প্রতিশ্রুতির বিনিময়ে কিছু",
+  "example": "Consideration is an essential element of a valid contract.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Void agreement",
+  "meaning": "বাতিল চুক্তি — আইন দ্বারা বলবৎযোগ্য নয়",
+  "example": "A void agreement cannot be enforced by law.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Minor",
+  "meaning": "নাবালক — আইনগত সাবালকত্ব অর্জন করেনি এমন ব্যক্তি",
+  "example": "A minor is not competent to contract.",
+  "category": "contract",
+  "level": "Basic"
+ },
+ {
+  "word": "Quantum meruit",
+  "meaning": "যতটুকু কাজ, ততটুকু পারিশ্রমিকের নীতি",
+  "example": "The claimant sought payment on a quantum meruit basis.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Specific performance",
+  "meaning": "চুক্তি সুনির্দিষ্টভাবে পালনের আদালতের আদেশ",
+  "example": "The buyer sought specific performance of the agreement.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Privity of contract",
+  "meaning": "চুক্তির পক্ষভুক্তির নীতি",
+  "example": "The doctrine of privity of contract limits who may sue.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Anticipatory breach",
+  "meaning": "সময় হওয়ার আগেই চুক্তি ভঙ্গের ঘোষণা",
+  "example": "The seller committed an anticipatory breach.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Unconscionable contract",
+  "meaning": "অত্যন্ত অন্যায্য বা বিবেকবিরোধী চুক্তি",
+  "example": "The court examined whether the term was unconscionable.",
+  "category": "contract",
+  "level": "Advanced"
+ },
+ {
+  "word": "Injunction",
+  "meaning": "নিষেধাজ্ঞা — কোনো কাজ করা বা না করার আদালতের আদেশ",
+  "example": "The court granted an injunction to prevent the construction.",
+  "category": "specific",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Declaratory decree",
+  "meaning": "ঘোষণামূলক ডিক্রি — অধিকার বা অবস্থার বিচারিক ঘোষণা",
+  "example": "The plaintiff requested a declaratory decree.",
+  "category": "specific",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Specific relief",
+  "meaning": "সুনির্দিষ্ট প্রতিকার — নির্দিষ্ট অধিকার বাস্তবায়নের প্রতিকার",
+  "example": "Specific relief may be granted where damages are inadequate.",
+  "category": "specific",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Rescission",
+  "meaning": "চুক্তি বাতিল বা প্রত্যাহার",
+  "example": "The party sought rescission of the contract.",
+  "category": "specific",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Rectification",
+  "meaning": "দলিলের ভুল সংশোধন",
+  "example": "The claimant applied for rectification of the instrument.",
+  "category": "specific",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Immovable property",
+  "meaning": "স্থাবর সম্পত্তি",
+  "example": "The deed describes the immovable property.",
+  "category": "transfer",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Transfer of property",
+  "meaning": "সম্পত্তি হস্তান্তর",
+  "example": "The transfer of property must comply with legal requirements.",
+  "category": "transfer",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Sale deed",
+  "meaning": "সাফ-কবলা/বিক্রয় দলিল",
+  "example": "The parties executed a sale deed.",
+  "category": "transfer",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Mortgage",
+  "meaning": "বন্ধক — ঋণের নিরাপত্তা হিসেবে সম্পত্তির স্বার্থ হস্তান্তর",
+  "example": "The owner created a mortgage over the land.",
+  "category": "transfer",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Lease",
+  "meaning": "ইজারা — নির্দিষ্ট সময়ের জন্য সম্পত্তি ভোগের অধিকার",
+  "example": "The lease was made for five years.",
+  "category": "transfer",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Gift",
+  "meaning": "দান — বিনিময় ছাড়া সম্পত্তি হস্তান্তর",
+  "example": "The donor executed a deed of gift.",
+  "category": "transfer",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Easement",
+  "meaning": "প্রতিবেশী সম্পত্তির ওপর সীমিত ব্যবহারাধিকার",
+  "example": "The owner claimed an easement of way.",
+  "category": "transfer",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Limitation period",
+  "meaning": "তামাদির মেয়াদ — মামলা করার আইননির্ধারিত সময়",
+  "example": "The suit was filed within the limitation period.",
+  "category": "limitation",
+  "level": "Basic"
+ },
+ {
+  "word": "Time-barred",
+  "meaning": "তামাদির কারণে বাধাগ্রস্ত",
+  "example": "The court held that the claim was time-barred.",
+  "category": "limitation",
+  "level": "Basic"
+ },
+ {
+  "word": "Acknowledgment",
+  "meaning": "দায় স্বীকার — নির্দিষ্ট শর্তে নতুন তামাদি গণনায় প্রাসঙ্গিক স্বীকৃতি",
+  "example": "A valid acknowledgment may affect limitation.",
+  "category": "limitation",
+  "level": "Basic"
+ },
+ {
+  "word": "Condonation of delay",
+  "meaning": "বিলম্ব মার্জনা",
+  "example": "The applicant requested condonation of delay.",
+  "category": "limitation",
+  "level": "Basic"
+ },
+ {
+  "word": "Registration",
+  "meaning": "নিবন্ধন — আইন অনুযায়ী দলিল নথিভুক্তকরণ",
+  "example": "Registration gives public record of the instrument.",
+  "category": "registration",
+  "level": "Basic"
+ },
+ {
+  "word": "Registered instrument",
+  "meaning": "নিবন্ধিত দলিল",
+  "example": "The registered instrument was produced in court.",
+  "category": "registration",
+  "level": "Basic"
+ },
+ {
+  "word": "Sub-Registrar",
+  "meaning": "সাব-রেজিস্ট্রার — নিবন্ধন কর্মকর্তা",
+  "example": "The deed was presented before the Sub-Registrar.",
+  "category": "registration",
+  "level": "Basic"
+ },
+ {
+  "word": "Registration fee",
+  "meaning": "নিবন্ধন ফি",
+  "example": "The parties paid the required registration fee.",
+  "category": "registration",
+  "level": "Basic"
+ },
+ {
+  "word": "Plaint",
+  "meaning": "আরজি — দেওয়ানি মামলার বাদীর লিখিত বক্তব্য",
+  "example": "The plaintiff filed a plaint.",
+  "category": "cpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Written statement",
+  "meaning": "লিখিত জবাব — বিবাদীর জবাব",
+  "example": "The defendant submitted a written statement.",
+  "category": "cpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Decree",
+  "meaning": "ডিক্রি — অধিকার চূড়ান্তভাবে নির্ধারণকারী আনুষ্ঠানিক সিদ্ধান্ত",
+  "example": "The court passed a decree.",
+  "category": "cpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Execution",
+  "meaning": "ডিক্রি জারি/বাস্তবায়ন",
+  "example": "The decree-holder applied for execution.",
+  "category": "cpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Res judicata",
+  "meaning": "পূর্বে বিচারিত বিষয় পুনরায় বিচার না করার নীতি",
+  "example": "The subsequent suit was barred by res judicata.",
+  "category": "cpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Temporary injunction",
+  "meaning": "অস্থায়ী নিষেধাজ্ঞা",
+  "example": "The court issued a temporary injunction.",
+  "category": "cpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "FIR",
+  "meaning": "এজাহার — আমলযোগ্য অপরাধের প্রাথমিক তথ্য প্রতিবেদন",
+  "example": "The police recorded the FIR.",
+  "category": "crpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Cognizable offence",
+  "meaning": "আমলযোগ্য অপরাধ",
+  "example": "The police may investigate a cognizable offence according to law.",
+  "category": "crpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Non-cognizable offence",
+  "meaning": "অনামলযোগ্য অপরাধ",
+  "example": "A non-cognizable offence requires the prescribed legal process.",
+  "category": "crpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Bail",
+  "meaning": "জামিন",
+  "example": "The accused applied for bail.",
+  "category": "crpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Remand",
+  "meaning": "রিমান্ড — তদন্তের প্রয়োজনে হেফাজতে জিজ্ঞাসাবাদের অনুমতি",
+  "example": "The investigating officer sought remand.",
+  "category": "crpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Charge sheet",
+  "meaning": "অভিযোগপত্র",
+  "example": "The police submitted the charge sheet.",
+  "category": "crpc",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Burden of proof",
+  "meaning": "প্রমাণের দায়",
+  "example": "The burden of proof lies on the party asserting the fact.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Presumption",
+  "meaning": "অনুমান — আইন বা আদালতের স্বীকৃত অনুমিতি",
+  "example": "The law may raise a presumption in specified circumstances.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Hearsay evidence",
+  "meaning": "শ্রুতকথনমূলক সাক্ষ্য",
+  "example": "Hearsay evidence is generally treated with caution.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Hostile witness",
+  "meaning": "বিরূপ সাক্ষী",
+  "example": "The prosecution sought permission to cross-examine the hostile witness.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Relevancy",
+  "meaning": "প্রাসঙ্গিকতা",
+  "example": "The court considered the relevancy of the document.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Admissibility",
+  "meaning": "গ্রহণযোগ্যতা",
+  "example": "The judge ruled on the admissibility of the evidence.",
+  "category": "evidence",
+  "level": "Advanced"
+ },
+ {
+  "word": "Dower",
+  "meaning": "দেনমোহর",
+  "example": "The wife claimed her unpaid dower.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Maintenance",
+  "meaning": "ভরণপোষণ",
+  "example": "The court considered the claim for maintenance.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Guardianship",
+  "meaning": "অভিভাবকত্ব",
+  "example": "The dispute concerned guardianship of the child.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Inheritance",
+  "meaning": "উত্তরাধিকার",
+  "example": "The heirs claimed their shares in the inheritance.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Succession",
+  "meaning": "উত্তরাধিকারসূত্রে সম্পত্তি লাভ",
+  "example": "The law governs succession to the estate.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Divorce",
+  "meaning": "বিবাহবিচ্ছেদ",
+  "example": "The parties completed the legal process of divorce.",
+  "category": "family",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Worker",
+  "meaning": "শ্রমিক",
+  "example": "The worker submitted a complaint.",
+  "category": "labour",
+  "level": "Basic"
+ },
+ {
+  "word": "Employer",
+  "meaning": "নিয়োগকর্তা",
+  "example": "The employer must comply with labour law.",
+  "category": "labour",
+  "level": "Basic"
+ },
+ {
+  "word": "Wages",
+  "meaning": "মজুরি",
+  "example": "The workers demanded payment of their wages.",
+  "category": "labour",
+  "level": "Basic"
+ },
+ {
+  "word": "Working hours",
+  "meaning": "কর্মঘণ্টা",
+  "example": "The law regulates working hours.",
+  "category": "labour",
+  "level": "Basic"
+ },
+ {
+  "word": "Compensation",
+  "meaning": "ক্ষতিপূরণ",
+  "example": "The employee claimed compensation for the injury.",
+  "category": "labour",
+  "level": "Basic"
+ },
+ {
+  "word": "Memorandum of association",
+  "meaning": "কোম্পানির স্মারকলিপি",
+  "example": "The memorandum of association defines the company’s objectives.",
+  "category": "company",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Articles of association",
+  "meaning": "কোম্পানির সংঘবিধি",
+  "example": "The directors acted under the articles of association.",
+  "category": "company",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Shareholder",
+  "meaning": "শেয়ারহোল্ডার/অংশীদার",
+  "example": "Each shareholder has rights under the law.",
+  "category": "company",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Director",
+  "meaning": "পরিচালক",
+  "example": "The director attended the board meeting.",
+  "category": "company",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Winding up",
+  "meaning": "কোম্পানি অবসায়ন",
+  "example": "The court considered the winding up petition.",
+  "category": "company",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Ultra vires",
+  "meaning": "আইনগত ক্ষমতার অতিরিক্ত",
+  "example": "The authority acted ultra vires.",
+  "category": "administrative",
+  "level": "Advanced"
+ },
+ {
+  "word": "Natural justice",
+  "meaning": "প্রাকৃতিক ন্যায়বিচারের নীতি",
+  "example": "The authority must follow the principles of natural justice.",
+  "category": "administrative",
+  "level": "Advanced"
+ },
+ {
+  "word": "Legitimate expectation",
+  "meaning": "বৈধ প্রত্যাশা",
+  "example": "The applicant relied on legitimate expectation.",
+  "category": "administrative",
+  "level": "Advanced"
+ },
+ {
+  "word": "Administrative discretion",
+  "meaning": "প্রশাসনিক বিবেচনাধিকার",
+  "example": "Administrative discretion must be exercised lawfully.",
+  "category": "administrative",
+  "level": "Advanced"
+ },
+ {
+  "word": "Ombudsman",
+  "meaning": "ন্যায়পাল",
+  "example": "The ombudsman investigates maladministration.",
+  "category": "administrative",
+  "level": "Advanced"
+ },
+ {
+  "word": "Taxpayer",
+  "meaning": "করদাতা",
+  "example": "The taxpayer submitted an income tax return.",
+  "category": "tax",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Taxable income",
+  "meaning": "করযোগ্য আয়",
+  "example": "The taxable income was calculated under the law.",
+  "category": "tax",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Tax deduction",
+  "meaning": "কর কর্তন",
+  "example": "The employer made tax deduction at source.",
+  "category": "tax",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Tax exemption",
+  "meaning": "কর অব্যাহতি",
+  "example": "The taxpayer claimed a tax exemption.",
+  "category": "tax",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Assessment",
+  "meaning": "কর নির্ধারণ",
+  "example": "The tax authority completed the assessment.",
+  "category": "tax",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Environmental clearance",
+  "meaning": "পরিবেশগত ছাড়পত্র",
+  "example": "The project requires environmental clearance.",
+  "category": "environment",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Polluter pays principle",
+  "meaning": "দূষণকারী ক্ষতিপূরণ দেবে — নীতি",
+  "example": "The polluter pays principle supports environmental protection.",
+  "category": "environment",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Biodiversity",
+  "meaning": "জীববৈচিত্র্য",
+  "example": "The law aims to protect biodiversity.",
+  "category": "environment",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Environmental impact assessment",
+  "meaning": "পরিবেশগত প্রভাব মূল্যায়ন",
+  "example": "The authority reviewed the environmental impact assessment.",
+  "category": "environment",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Copyright",
+  "meaning": "কপিরাইট — সৃজনশীল কাজের আইনগত অধিকার",
+  "example": "Copyright protects original literary works.",
+  "category": "intellectual",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Trademark",
+  "meaning": "ট্রেডমার্ক — পণ্য/সেবার স্বতন্ত্র চিহ্ন",
+  "example": "The company registered its trademark.",
+  "category": "intellectual",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Patent",
+  "meaning": "পেটেন্ট — উদ্ভাবনের একচ্ছত্র অধিকার",
+  "example": "The inventor applied for a patent.",
+  "category": "intellectual",
+  "level": "Intermediate"
+ },
+ {
+  "word": "Infringement",
+  "meaning": "অধিকার লঙ্ঘন",
+  "example": "The owner filed a suit for trademark infringement.",
+  "category": "intellectual",
+  "level": "Intermediate"
+ }
+]
+];
+let legalWordIndex=0;
+function filteredLegalWords(){const cat=document.getElementById('legalCategory')?.value||'all';const level=document.getElementById('legalLevel')?.value||'all';const q=(document.getElementById('legalSearch')?.value||'').trim().toLowerCase();return legalWords.filter(w=>(cat==='all'||w.category===cat)&&(level==='all'||w.level===level)&&(!q||(w.word+' '+w.meaning+' '+w.example).toLowerCase().includes(q)))}
+function currentLegalWord(){const list=filteredLegalWords();return list[legalWordIndex%list.length]||legalWords[0]}
+function showLegalWord(reset){const list=filteredLegalWords();if(reset===0)legalWordIndex=0;if(!list.length){document.getElementById('legalWordCard').textContent='কোনো শব্দ পাওয়া যায়নি। অন্য শব্দ বা বিভাগ দিয়ে খুঁজে দেখো।';document.getElementById('legalWordCount').textContent='০টি শব্দ';return}legalWordIndex=legalWordIndex%list.length;const w=list[legalWordIndex];document.getElementById('legalWordCard').innerHTML='<h2>'+escapeHTML(w.word)+'</h2><p><b>বাংলা অর্থ:</b> '+escapeHTML(w.meaning)+'</p><p><b>Level:</b> '+escapeHTML(w.level)+'</p><p><b>Example:</b> '+escapeHTML(w.example)+'</p><p class="muted"><b>ব্যবহার:</b> বাক্যটি জোরে পড়ো, তারপর একই শব্দ ব্যবহার করে নিজের একটি বাক্য লেখো।</p>';document.getElementById('legalWordCount').textContent='শব্দ '+(legalWordIndex+1)+' / '+list.length+' · এই ফিল্টারে '+list.length+'টি শব্দ'}
+function nextLegalWord(){const list=filteredLegalWords();if(!list.length)return;legalWordIndex=(legalWordIndex+1)%list.length;showLegalWord();reward(1)}
+function checkLegalSentence(){const w=currentLegalWord();const value=document.getElementById('legalSentence').value.trim();const box=document.getElementById('legalSentenceFeedback');box.classList.remove('hide');if(!value){box.textContent='আগে একটি ইংরেজি বাক্য লেখো।';return}const used=value.toLowerCase().includes(w.word.toLowerCase());box.innerHTML=(used?'ভালো! তুমি বর্তমান legal term-টি বাক্যে ব্যবহার করেছ।':'তোমার বাক্যে “'+escapeHTML(w.word)+'” শব্দটি ব্যবহার করার চেষ্টা করো।')+'<p><b>উদাহরণ:</b> '+escapeHTML(w.example)+'</p><p class="muted">এটি প্রাথমিক শব্দ-ব্যবহার যাচাই; পূর্ণ grammar correction-এর জন্য AI Teacher সংযোগ প্রয়োজন।</p>';if(used)reward(2)}
+function listenAnswer(ok){let f=document.getElementById('lFeedback');f.classList.remove('hide');f.textContent=ok?'সঠিক! The speaker reads in the evening.':'আবার শুনে চেষ্টা করো।';if(ok)reward(5)}
+function readAnswer(ok){let f=document.getElementById('rFeedback');f.classList.remove('hide');f.textContent=ok?'সঠিক উত্তর! নিয়মিত পড়া, শোনা ও বলার মাধ্যমে উন্নতি হয়।':'প্যাসেজটি আবার পড়ো।';if(ok)reward(5)}
+function testAnswer(ok){let f=document.getElementById('tFeedback');f.classList.remove('hide');f.textContent=ok?'সঠিক! He/She/It-এর সঙ্গে Present Simple-এ verb-এর শেষে সাধারণত -s/-es যোগ হয়।':'সঠিক উত্তর: She goes to school.';if(ok)reward(5)}
+updateStats();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.log('PWA setup:', err)));
+}
+</script>
+</body></html>
